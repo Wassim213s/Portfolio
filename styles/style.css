@@ -1254,3 +1254,77 @@ header::before {
 @media (prefers-reduced-motion: reduce) {
     .hero-orbit { animation: none; }
 }
+
+
+/* Compact portrait with glowing animated orbit rings on the homepage */
+.hero-profile {
+    position: absolute;
+    z-index: 3;
+    top: 24px;
+    left: max(calc((100vw - 1200px) / 2), 5vw);
+    display: grid;
+    place-items: center;
+    width: 104px;
+    height: 104px;
+    margin: 0;
+    isolation: isolate;
+}
+.hero-profile img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 72px;
+    height: 72px;
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 28%;
+    box-shadow: 0 0 18px rgba(255,217,0,.52), 0 0 42px rgba(255,217,0,.2);
+}
+.profile-orbit {
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(255,217,0,.42);
+    border-radius: 50%;
+    animation: profileOrbitSpin 11s linear infinite;
+}
+.profile-orbit::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -3px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 12px 3px rgba(255,217,0,.58);
+    transform: translateY(-50%);
+}
+.profile-orbit-b {
+    inset: -5px;
+    border-style: dashed;
+    border-color: rgba(255,255,255,.32);
+    animation-duration: 17s;
+    animation-direction: reverse;
+}
+.profile-orbit-b::after {
+    width: 4px;
+    height: 4px;
+    right: auto;
+    left: 18%;
+    background: #fff;
+    box-shadow: 0 0 10px 2px rgba(255,255,255,.45);
+}
+@keyframes profileOrbitSpin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+    .hero-profile { left: 24px; top: 16px; }
+}
+@media (max-width: 600px) {
+    .hero-profile { width: 82px; height: 82px; }
+    .hero-profile img { width: 58px; height: 58px; }
+    .profile-orbit-b { inset: -3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .profile-orbit { animation: none; }
+}
