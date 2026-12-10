@@ -1264,8 +1264,8 @@ header::before {
     left: max(calc((100vw - 1200px) / 2), 5vw);
     display: grid;
     place-items: center;
-    width: 104px;
-    height: 104px;
+    width: 116px;
+    height: 116px;
     margin: 0;
     isolation: isolate;
 }
@@ -1273,8 +1273,8 @@ header::before {
     position: relative;
     z-index: 2;
     display: block;
-    width: 72px;
-    height: 72px;
+    width: 82px;
+    height: 82px;
     border: 2px solid var(--yellow);
     border-radius: 50%;
     object-fit: cover;
@@ -1321,8 +1321,8 @@ header::before {
     .hero-profile { left: 24px; top: 16px; }
 }
 @media (max-width: 600px) {
-    .hero-profile { width: 82px; height: 82px; }
-    .hero-profile img { width: 58px; height: 58px; }
+    .hero-profile { width: 94px; height: 94px; }
+    .hero-profile img { width: 66px; height: 66px; }
     .profile-orbit-b { inset: -3px; }
 }
 @media (prefers-reduced-motion: reduce) {
